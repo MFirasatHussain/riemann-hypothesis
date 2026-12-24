@@ -59,3 +59,7 @@ test('zeros rebuild psi, and more zeros do it better', () => {
   assert.ok(error(100) < 0.2, `average error ${error(100)}`);
   assert.ok(error(100) < error(20) && error(20) < error(0), [0, 20, 100].map(error).join(', '));
 });
+
+test('findZeros refuses a step that would never move forward', () => {
+  for (const step of [0, -1]) assert.throws(() => Z.findZeros(30, step), /step must be positive/);
+});

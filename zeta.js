@@ -61,6 +61,7 @@
 
   /** Heights of the zeros on the critical line with 10 < t < limit, found from sign changes of Z. */
   function findZeros(limit, step = 0.05) {
+    if (step <= 0) throw new Error('step must be positive');
     const zeros = [];
     let a = 10, za = hardyZ(a);
     while (a < limit) {
